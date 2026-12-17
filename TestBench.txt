@@ -1,0 +1,38 @@
+
+This testbench checks all 16 possible input combinations.
+
+module logic_design_tb;
+
+    reg reset;
+    reg enable;
+    reg input_a;
+    reg input_b;
+
+    wire output_y;
+
+    integer i;
+
+    logic_design uut (
+        .reset(reset),
+        .enable(enable),
+        .input_a(input_a),
+        .input_b(input_b),
+        .output_y(output_y)
+    );
+
+    initial begin
+        $display("R E A B | Y");
+        $display("--------------");
+
+        for (i = 0; i < 16; i = i + 1) begin
+            {reset, enable, input_a, input_b} = i;
+            #10;
+
+            $display("%b %b %b %b | %b",
+                reset, enable, input_a, input_b, output_y);
+        end
+
+        $finish;
+    end
+
+endmodule

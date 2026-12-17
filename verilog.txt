@@ -1,0 +1,23 @@
+Task 01: Specify Logic
+the logic equation derived from your truth table is:
+\[
+Y = \overline{R} \cdot E \cdot A \cdot B
+\]
+
+This means the output is 1 only when:
+- Reset (R) = 0
+- Enable (E) = 1
+- Input A = 1
+- Input B = 1
+
+module logic_design (
+    input  wire reset,
+    input  wire enable,
+    input  wire input_a,
+    input  wire input_b,
+    output wire output_y
+);
+
+    assign output_y = (~reset) & enable & input_a & input_b;
+
+endmodule
